@@ -26,6 +26,14 @@ https://nl-to-er-diagram-and-sql-generator.onrender.com
 - Supports cloud deployment using Vercel and Render  
 - Provides interactive frontend-backend API integration  
 
+![One sentence followed through the pipeline. The words order, payment and shipping select the ecommerce domain. The domain supplies seven entities: address, customer, order, order_item, product, category and payment. The word shipping adds an eighth, shipment. Six relationships join them. In SQL, places becomes a foreign key in orders, and contains becomes the table order_items.](docs/images/sentence-to-sql.png)
+
+*Real output for the example sentence in the input box, run without an API key. Plum marks what the words decide: keywords pick a domain, and the domain brings a fixed set of entities and relationships. Attributes are left out, and the PostgreSQL is an excerpt.*
+
+![One enrollment line split into five values. S001 becomes student_id, CSE201 becomes course_id, Ongoing becomes status, NA becomes a NULL grade, and 2025-06-15 becomes enrolled_at. The two IDs are primary and foreign keys.](docs/images/record-to-row.png)
+
+*Structured academic records take a second path: labelled lines become rows, and NA becomes NULL. This line is from `test_files/test.txt`, parsed as pasted text; uploaded files are cut to 2,000 characters first.*
+
 ## Fig. 1(a) At-A-Glance Block Diagram
 
 ```mermaid
@@ -53,6 +61,10 @@ flowchart TB
     E --> C
     E --> F[SQLViewer]
 ```
+
+![The generated Mermaid text has two readers. Line 1 is a comment that holds the whole schema as JSON, and SQL generation and refinement read only that line. The browser draws the other lines as the diagram.](docs/images/mermaid-two-readers.png)
+
+*The Mermaid text for the same sentence. Editing a drawn label does not change the SQL, because the SQL comes from the JSON in line 1.*
 
 ## Fig. 1(c) Overall System Block Diagram
 
